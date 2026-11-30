@@ -43,7 +43,7 @@ require 'includes/header.php';
 <!-- Welcome banner with quick actions -->
 <section class="welcome card">
     <div>
-        <h2>Hello, <?= e($_SESSION['full_name']) ?> 👋</h2>
+        <h2>Hello, <?= e($_SESSION['full_name']) ?></h2>
         <p>Here is an overview of the student records for the academic session <?= e($session['session']) ?>.</p>
     </div>
     <div class="welcome-actions">
@@ -93,7 +93,7 @@ require 'includes/header.php';
     <div class="card">
         <div class="card-header">
             <h3><?= icon('clock') ?> Recently Added Students</h3>
-            <a href="view_students.php" class="link">View all &rarr;</a>
+            <a href="view_students.php" class="link">View all &raquo;</a>
         </div>
         <?php if (empty($recentStudents)): ?>
             <div class="empty-state">

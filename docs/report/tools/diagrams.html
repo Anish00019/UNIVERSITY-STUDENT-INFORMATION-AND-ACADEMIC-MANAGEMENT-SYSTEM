@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Arimo;font-weight:400;src:url(file:///tmp/shot/node_modules/@fontsource/arimo/files/arimo-latin-400-normal.woff2)}
+@font-face{font-family:Arimo;font-weight:700;src:url(file:///tmp/shot/node_modules/@fontsource/arimo/files/arimo-latin-700-normal.woff2)}
+body{margin:0;background:#fff;font-family:Arimo,sans-serif}
+.fig{display:inline-block;padding:16px;background:#fff}
+svg text{font-family:Arimo,sans-serif;fill:#0f2347}
+.t{font-size:15px;font-weight:700}
+.s{font-size:13px}
+.xs{font-size:11.5px;fill:#334}
+.w{fill:#fff !important}
+.box{fill:#f3f7fd;stroke:#16408a;stroke-width:1.6}
+.tier{fill:#fff;stroke:#16408a;stroke-width:1.6;stroke-dasharray:6 4}
+.head{fill:#16408a}
+.item{fill:#e3edfb;stroke:#7aa0d8;stroke-width:1}
+.proc{fill:#e3edfb;stroke:#16408a;stroke-width:1.8}
+.ent{fill:#16408a;stroke:#0b244f;stroke-width:1.5}
+.store{fill:#fff;stroke:#16408a;stroke-width:1.6}
+.ln{stroke:#16408a;stroke-width:1.6;fill:none;marker-end:url(#a)}
+.ln2{stroke:#16408a;stroke-width:1.6;fill:none}
+.pk{font-weight:700;text-decoration:underline}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16408a"/></marker>
+</defs></svg>
+
+<!-- 1. Architecture -->
+<div class="fig" id="architecture">
+<svg width="940" height="440" viewBox="0 0 940 440">
+ <rect class="tier" x="10" y="10" width="250" height="420" rx="10"/>
+ <rect class="head" x="10" y="10" width="250" height="40" rx="10"/><rect class="head" x="10" y="35" width="250" height="15"/>
+ <text class="t w" x="135" y="36" text-anchor="middle">Presentation Tier (Client)</text>
+ <rect class="item" x="30" y="70" width="210" height="48" rx="6"/><text class="t" x="135" y="92" text-anchor="middle">Web Browser</text><text class="xs" x="135" y="109" text-anchor="middle">Chrome / Edge / Firefox</text>
+ <rect class="item" x="30" y="135" width="210" height="40" rx="6"/><text class="s" x="135" y="160" text-anchor="middle">HTML5 pages (forms, tables)</text>
+ <rect class="item" x="30" y="190" width="210" height="40" rx="6"/><text class="s" x="135" y="215" text-anchor="middle">CSS3 – assets/css/style.css</text>
+ <rect class="item" x="30" y="245" width="210" height="56" rx="6"/><text class="s" x="135" y="267" text-anchor="middle">JavaScript – script.js</text><text class="xs" x="135" y="286" text-anchor="middle">validation, live search, menu</text>
+
+ <rect class="tier" x="340" y="10" width="270" height="420" rx="10"/>
+ <rect class="head" x="340" y="10" width="270" height="40" rx="10"/><rect class="head" x="340" y="35" width="270" height="15"/>
+ <text class="t w" x="475" y="36" text-anchor="middle">Application Tier (Apache + PHP)</text>
+ <rect class="item" x="358" y="66" width="234" height="38" rx="6"/><text class="s" x="475" y="90" text-anchor="middle">index.php / register.php / logout.php</text>
+ <rect class="item" x="358" y="114" width="234" height="38" rx="6"/><text class="s" x="475" y="138" text-anchor="middle">dashboard.php</text>
+ <rect class="item" x="358" y="162" width="234" height="54" rx="6"/><text class="s" x="475" y="184" text-anchor="middle">add_student.php · view_students.php</text><text class="s" x="475" y="204" text-anchor="middle">edit_student.php · delete_student.php</text>
+ <rect class="item" x="358" y="226" width="234" height="38" rx="6"/><text class="s" x="475" y="250" text-anchor="middle">xml_view.php</text>
+ <rect class="item" x="358" y="274" width="234" height="72" rx="6"/><text class="s" x="475" y="296" text-anchor="middle">includes/functions.php</text><text class="xs" x="475" y="315" text-anchor="middle">sessions, CSRF, escaping, validation,</text><text class="xs" x="475" y="332" text-anchor="middle">flash messages, XML synchronisation</text>
+ <rect class="item" x="358" y="356" width="234" height="56" rx="6"/><text class="s" x="475" y="379" text-anchor="middle">db.php</text><text class="xs" x="475" y="398" text-anchor="middle">MySQLi connection (utf8mb4)</text>
+
+ <rect class="tier" x="690" y="10" width="240" height="420" rx="10"/>
+ <rect class="head" x="690" y="10" width="240" height="40" rx="10"/><rect class="head" x="690" y="35" width="240" height="15"/>
+ <text class="t w" x="810" y="36" text-anchor="middle">Data Tier</text>
+ <path class="store" d="M720,95 a90,18 0 0,0 180,0 a90,18 0 0,0 -180,0 v120 a90,18 0 0,0 180,0 v-120"/>
+ <text class="t" x="810" y="145" text-anchor="middle">MySQL / MariaDB</text>
+ <text class="s" x="810" y="168" text-anchor="middle">university_management</text>
+ <text class="xs" x="810" y="190" text-anchor="middle">tables: users, students</text>
+ <path class="store" d="M730,290 h150 v100 q-37,-18 -75,0 t-75,0 z"/>
+ <text class="t" x="805" y="325" text-anchor="middle">students.xml</text>
+ <text class="xs" x="805" y="346" text-anchor="middle">XML copy of student</text><text class="xs" x="805" y="362" text-anchor="middle">records</text>
+
+ <path class="ln" d="M260,150 H338"/><text class="xs" x="299" y="140" text-anchor="middle">HTTP request</text><text class="xs" x="299" y="166" text-anchor="middle">GET / POST</text>
+ <path class="ln" d="M338,240 H262"/><text class="xs" x="299" y="230" text-anchor="middle">HTML</text><text class="xs" x="299" y="256" text-anchor="middle">response</text>
+ <path class="ln" d="M610,130 H718"/><text class="xs" x="664" y="120" text-anchor="middle">prepared SQL</text>
+ <path class="ln" d="M718,190 H612"/><text class="xs" x="664" y="208" text-anchor="middle">result sets</text>
+ <path class="ln" d="M610,310 H728"/><text class="xs" x="668" y="300" text-anchor="middle">DOMDocument</text>
+ <path class="ln" d="M728,370 H612"/><text class="xs" x="668" y="388" text-anchor="middle">SimpleXML</text>
+</svg></div>
+
+<!-- 2. DFD level 0 -->
+<div class="fig" id="dfd0">
+<svg width="900" height="400" viewBox="0 0 900 400">
+ <rect class="ent" x="20" y="160" width="170" height="70" rx="4"/><text class="t w" x="105" y="191" text-anchor="middle">Staff User</text><text class="xs w" x="105" y="211" text-anchor="middle">(Admin / Faculty)</text>
+ <circle class="proc" cx="450" cy="195" r="105"/>
+ <text class="t" x="450" y="175" text-anchor="middle">0.0</text>
+ <text class="t" x="450" y="198" text-anchor="middle">University Student</text>
+ <text class="t" x="450" y="218" text-anchor="middle">Information System</text>
+ <path class="ln" d="M190,180 C250,150 300,150 345,170"/><text class="xs" x="265" y="122" text-anchor="middle">login details, student data,</text><text class="xs" x="265" y="137" text-anchor="middle">search keywords</text>
+ <path class="ln" d="M347,225 C300,250 250,250 192,215"/><text class="xs" x="265" y="262" text-anchor="middle">dashboard, student lists,</text><text class="xs" x="265" y="277" text-anchor="middle">messages, XML view</text>
+ <g><path class="ln2" d="M690,50 H880 M690,95 H880 M690,50 V95"/><rect x="690" y="50" width="38" height="45" fill="#e3edfb" stroke="#16408a" stroke-width="1.6"/><text class="t" x="709" y="78" text-anchor="middle">D1</text><text class="s" x="800" y="78" text-anchor="middle">users</text></g>
+ <g><path class="ln2" d="M690,172 H880 M690,217 H880 M690,172 V217"/><rect x="690" y="172" width="38" height="45" fill="#e3edfb" stroke="#16408a" stroke-width="1.6"/><text class="t" x="709" y="200" text-anchor="middle">D2</text><text class="s" x="800" y="200" text-anchor="middle">students</text></g>
+ <g><path class="ln2" d="M690,295 H880 M690,340 H880 M690,295 V340"/><rect x="690" y="295" width="38" height="45" fill="#e3edfb" stroke="#16408a" stroke-width="1.6"/><text class="t" x="709" y="323" text-anchor="middle">D3</text><text class="s" x="805" y="323" text-anchor="middle">students.xml</text></g>
+ <path class="ln" d="M540,140 L688,78" style="marker-start:url(#a)"/><text class="xs" x="590" y="92" text-anchor="middle">account data</text>
+ <path class="ln" d="M556,195 H688" style="marker-start:url(#a)"/><text class="xs" x="620" y="185" text-anchor="middle">records</text>
+ <path class="ln" d="M538,252 L688,312"/><text class="xs" x="590" y="300" text-anchor="middle">XML data</text>
+</svg></div>
+
+<!-- 3. DFD level 1 -->
+<div class="fig" id="dfd1">
+<svg width="920" height="640" viewBox="0 0 920 640">
+ <rect class="ent" x="15" y="285" width="140" height="64" rx="4"/><text class="t w" x="85" y="322" text-anchor="middle">Staff User</text>
+ <circle class="proc" cx="380" cy="75" r="62"/><text class="t" x="380" y="65" text-anchor="middle">1.0</text><text class="s" x="380" y="85" text-anchor="middle">Login /</text><text class="s" x="380" y="102" text-anchor="middle">Register</text>
+ <circle class="proc" cx="380" cy="215" r="62"/><text class="t" x="380" y="205" text-anchor="middle">2.0</text><text class="s" x="380" y="225" text-anchor="middle">View</text><text class="s" x="380" y="242" text-anchor="middle">Dashboard</text>
+ <circle class="proc" cx="380" cy="365" r="62"/><text class="t" x="380" y="355" text-anchor="middle">3.0</text><text class="s" x="380" y="375" text-anchor="middle">Search /</text><text class="s" x="380" y="392" text-anchor="middle">View Students</text>
+ <circle class="proc" cx="380" cy="530" r="66"/><text class="t" x="380" y="517" text-anchor="middle">4.0</text><text class="s" x="380" y="537" text-anchor="middle">Manage Students</text><text class="xs" x="380" y="554" text-anchor="middle">add · edit · delete</text>
+ <circle class="proc" cx="790" cy="470" r="60"/><text class="t" x="790" y="460" text-anchor="middle">5.0</text><text class="s" x="790" y="480" text-anchor="middle">Synchronise</text><text class="s" x="790" y="497" text-anchor="middle">XML</text>
+ <g><path class="ln2" d="M640,52 H905 M640,97 H905 M640,52 V97"/><rect x="640" y="52" width="38" height="45" fill="#e3edfb" stroke="#16408a" stroke-width="1.6"/><text class="t" x="659" y="80" text-anchor="middle">D1</text><text class="s" x="780" y="80" text-anchor="middle">users</text></g>
+ <g><path class="ln2" d="M640,262 H905 M640,307 H905 M640,262 V307"/><rect x="640" y="262" width="38" height="45" fill="#e3edfb" stroke="#16408a" stroke-width="1.6"/><text class="t" x="659" y="290" text-anchor="middle">D2</text><text class="s" x="780" y="290" text-anchor="middle">students</text></g>
+ <g><path class="ln2" d="M700,585 H905 M700,630 H905 M700,585 V630"/><rect x="700" y="585" width="38" height="45" fill="#e3edfb" stroke="#16408a" stroke-width="1.6"/><text class="t" x="719" y="613" text-anchor="middle">D3</text><text class="s" x="820" y="613" text-anchor="middle">students.xml</text></g>
+ <path class="ln" d="M140,285 L330,112"/><text class="xs" x="190" y="182" text-anchor="middle">username,</text><text class="xs" x="190" y="196" text-anchor="middle">password</text>
+ <path class="ln" d="M320,232 L157,300"/><text class="xs" x="262" y="242" text-anchor="middle">statistics</text>
+ <path class="ln" d="M157,325 L316,358" style="marker-start:url(#a)"/><text class="xs" x="232" y="303" text-anchor="middle">keyword /</text><text class="xs" x="232" y="317" text-anchor="middle">matching list</text>
+ <path class="ln" d="M140,349 L330,488"/><text class="xs" x="205" y="440" text-anchor="middle">student</text><text class="xs" x="205" y="454" text-anchor="middle">details</text>
+ <path class="ln" d="M442,75 H638" style="marker-start:url(#a)"/><text class="xs" x="540" y="66" text-anchor="middle">verify / insert user</text>
+ <path class="ln" d="M638,272 L440,228"/><text class="xs" x="540" y="236" text-anchor="middle">counts, recent rows</text>
+ <path class="ln" d="M638,292 L442,352"/><text class="xs" x="560" y="338" text-anchor="middle">SELECT … LIKE</text>
+ <path class="ln" d="M432,492 L660,307" style="marker-start:url(#a)"/><text class="xs" x="590" y="420" text-anchor="middle">INSERT / UPDATE /</text><text class="xs" x="590" y="434" text-anchor="middle">DELETE</text>
+ <path class="ln" d="M446,530 L730,480"/><text class="xs" x="600" y="520" text-anchor="middle">trigger after change</text>
+ <path class="ln" d="M800,307 L795,408"/><text class="xs" x="840" y="360" text-anchor="middle">all records</text>
+ <path class="ln" d="M790,530 L790,583"/><text class="xs" x="815" y="560" text-anchor="start">write</text>
+</svg></div>
+
+<!-- 4. ER diagram -->
+<div class="fig" id="er">
+<svg width="920" height="420" viewBox="0 0 920 420">
+ <rect x="20" y="30" width="300" height="270" rx="6" fill="#fff" stroke="#16408a" stroke-width="1.8"/>
+ <rect class="head" x="20" y="30" width="300" height="40" rx="6"/><rect class="head" x="20" y="55" width="300" height="15"/>
+ <text class="t w" x="170" y="56" text-anchor="middle">USERS</text>
+ <g class="s">
+  <text x="36" y="98" class="s pk">id</text><text x="175" y="98" class="xs">INT  PK</text>
+  <text x="36" y="128" class="s">full_name</text><text x="175" y="128" class="xs">VARCHAR(100)</text>
+  <text x="36" y="158" class="s">username</text><text x="175" y="158" class="xs">VARCHAR(30) UQ</text>
+  <text x="36" y="188" class="s">email</text><text x="175" y="188" class="xs">VARCHAR(100) UQ</text>
+  <text x="36" y="218" class="s">password</text><text x="175" y="218" class="xs">VARCHAR(255)</text>
+  <text x="36" y="248" class="s">created_at</text><text x="175" y="248" class="xs">TIMESTAMP</text>
+ </g>
+ <rect x="620" y="30" width="285" height="370" rx="6" fill="#fff" stroke="#16408a" stroke-width="1.8"/>
+ <rect class="head" x="620" y="30" width="285" height="40" rx="6"/><rect class="head" x="620" y="55" width="285" height="15"/>
+ <text class="t w" x="762" y="56" text-anchor="middle">STUDENTS</text>
+  <text x="636" y="98" class="s pk">id</text><text x="790" y="98" class="xs">INT  PK</text>
+  <text x="636" y="128" class="s">register_number</text><text x="790" y="128" class="xs">VARCHAR(20) UQ</text>
+  <text x="636" y="158" class="s">student_name</text><text x="790" y="158" class="xs">VARCHAR(100)</text>
+  <text x="636" y="188" class="s">course</text><text x="790" y="188" class="xs">VARCHAR(50)</text>
+  <text x="636" y="218" class="s">semester</text><text x="790" y="218" class="xs">TINYINT (1–8)</text>
+  <text x="636" y="248" class="s">email</text><text x="790" y="248" class="xs">VARCHAR(100)</text>
+  <text x="636" y="278" class="s">contact_number</text><text x="790" y="278" class="xs">VARCHAR(10)</text>
+  <text x="636" y="308" class="s">created_at</text><text x="790" y="308" class="xs">TIMESTAMP</text>
+  <text x="636" y="338" class="s">updated_at</text><text x="790" y="338" class="xs">TIMESTAMP</text>
+ <polygon points="455,105 535,165 455,225 375,165" fill="#e3edfb" stroke="#16408a" stroke-width="1.8"/>
+ <text class="t" x="455" y="170" text-anchor="middle">MANAGES</text>
+ <path class="ln2" d="M320,165 H375 M535,165 H620"/>
+ <text class="t" x="336" y="155">1</text><text class="t" x="596" y="155">N</text>
+ <text class="xs" x="470" y="262" text-anchor="middle">One staff user manages</text><text class="xs" x="470" y="279" text-anchor="middle">many student records</text>
+ <text class="xs" x="470" y="296" text-anchor="middle">(logical relationship)</text>
+ <text class="xs" x="20" y="330">PK = Primary Key,  UQ = Unique Key</text>
+</svg></div>
+
+<!-- 5. Module hierarchy -->
+<div class="fig" id="modules">
+<svg width="940" height="330" viewBox="0 0 940 330">
+ <rect class="ent" x="320" y="15" width="300" height="56" rx="8"/><text class="t w" x="470" y="40" text-anchor="middle">UniSIMS</text><text class="xs w" x="470" y="58" text-anchor="middle">University Student Information System</text>
+ <path class="ln2" d="M470,71 V100 M95,100 H845 M95,100 V125 M282,100 V125 M470,100 V125 M657,100 V125 M845,100 V125"/>
+ <g>
+  <rect class="proc" x="15" y="125" width="160" height="56" rx="8"/><text class="t" x="95" y="149" text-anchor="middle">Authentication</text><text class="xs" x="95" y="168" text-anchor="middle">Module</text>
+  <rect class="proc" x="202" y="125" width="160" height="56" rx="8"/><text class="t" x="282" y="149" text-anchor="middle">Dashboard</text><text class="xs" x="282" y="168" text-anchor="middle">Module</text>
+  <rect class="proc" x="390" y="125" width="160" height="56" rx="8"/><text class="t" x="470" y="149" text-anchor="middle">Student</text><text class="xs" x="470" y="168" text-anchor="middle">Management Module</text>
+  <rect class="proc" x="577" y="125" width="160" height="56" rx="8"/><text class="t" x="657" y="149" text-anchor="middle">Database</text><text class="xs" x="657" y="168" text-anchor="middle">Module</text>
+  <rect class="proc" x="765" y="125" width="160" height="56" rx="8"/><text class="t" x="845" y="149" text-anchor="middle">XML</text><text class="xs" x="845" y="168" text-anchor="middle">Module</text>
+ </g>
+ <g class="xs">
+  <rect class="item" x="15" y="200" width="160" height="115" rx="6"/>
+  <text x="27" y="222" class="xs">• Login (index.php)</text><text x="27" y="242" class="xs">• Registration</text><text x="27" y="262" class="xs">• Password hashing</text><text x="27" y="282" class="xs">• Sessions</text><text x="27" y="302" class="xs">• Logout</text>
+  <rect class="item" x="202" y="200" width="160" height="115" rx="6"/>
+  <text x="214" y="222" class="xs">• Total students</text><text x="214" y="242" class="xs">• Total courses</text><text x="214" y="262" class="xs">• Semester info</text><text x="214" y="282" class="xs">• Recent students</text><text x="214" y="302" class="xs">• Quick actions</text>
+  <rect class="item" x="390" y="200" width="160" height="115" rx="6"/>
+  <text x="402" y="222" class="xs">• Add student</text><text x="402" y="242" class="xs">• View / search</text><text x="402" y="262" class="xs">• Edit student</text><text x="402" y="282" class="xs">• Delete student</text><text x="402" y="302" class="xs">• Validation</text>
+  <rect class="item" x="577" y="200" width="160" height="115" rx="6"/>
+  <text x="589" y="222" class="xs">• users table</text><text x="589" y="242" class="xs">• students table</text><text x="589" y="262" class="xs">• Unique keys</text><text x="589" y="282" class="xs">• Prepared</text><text x="589" y="298" class="xs">   statements</text>
+  <rect class="item" x="765" y="200" width="160" height="115" rx="6"/>
+  <text x="777" y="222" class="xs">• students.xml</text><text x="777" y="242" class="xs">• Auto sync after</text><text x="777" y="258" class="xs">   every change</text><text x="777" y="282" class="xs">• XML View page</text><text x="777" y="302" class="xs">• Raw XML file</text>
+ </g>
+</svg></div>
+</body></html>
