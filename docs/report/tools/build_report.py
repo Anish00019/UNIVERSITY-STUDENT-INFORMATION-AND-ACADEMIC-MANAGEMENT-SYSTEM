@@ -461,7 +461,7 @@ def build_pdf(items, out_pdf):
     parent = None
     writer.add_outline_item(title='Title Page', page_number=0)
     for level, text, hid in toc:
-        if hid in front_ids:
+        if hid in front_ids or hid in fm:
             idx = 1 + fm.get(hid, 0)
         else:
             idx = 1 + nf + body_map.get(hid, 1) - 1
