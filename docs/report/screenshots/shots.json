@@ -1,0 +1,86 @@
+[
+  {
+    "file": "01_login_page.png",
+    "title": "Login Page (index.php) – first page of the application"
+  },
+  {
+    "file": "02_login_invalid.png",
+    "title": "Login with an invalid password – error message"
+  },
+  {
+    "file": "03_register_validation.png",
+    "title": "Registration Page (register.php) – JavaScript form validation"
+  },
+  {
+    "file": "04_register_success.png",
+    "title": "Successful registration – redirected to the login page"
+  },
+  {
+    "file": "05_dashboard.png",
+    "title": "Dashboard (dashboard.php) – statistics, recent students, semester information"
+  },
+  {
+    "file": "06_add_student_form.png",
+    "title": "Add Student Page (add_student.php)"
+  },
+  {
+    "file": "07_add_student_validation.png",
+    "title": "Add Student – validation errors for empty fields"
+  },
+  {
+    "file": "08_add_student_duplicate.png",
+    "title": "Add Student – duplicate register number rejected by the server"
+  },
+  {
+    "file": "09_add_student_filled.png",
+    "title": "Add Student – form filled with valid details"
+  },
+  {
+    "file": "10_student_added.png",
+    "title": "View Students (view_students.php) – success message after adding a student"
+  },
+  {
+    "file": "11_search_students.png",
+    "title": "Search students by register number (\"BCA23\")"
+  },
+  {
+    "file": "12_edit_student.png",
+    "title": "Edit Student Page (edit_student.php) – updating semester and contact number"
+  },
+  {
+    "file": "13_edit_success.png",
+    "title": "Student record updated successfully"
+  },
+  {
+    "file": "14_delete_confirm.png",
+    "title": "Delete Student (delete_student.php) – confirmation page"
+  },
+  {
+    "file": "15_delete_success.png",
+    "title": "Student deleted – success message"
+  },
+  {
+    "file": "16_xml_view.png",
+    "title": "XML View (xml_view.php) – \"Student Records – XML View\""
+  },
+  {
+    "file": "17_raw_xml.png",
+    "title": "students.xml opened in the browser – synchronised with MySQL"
+  },
+  {
+    "file": "18_mobile_dashboard.png",
+    "title": "Responsive design – dashboard on a mobile phone"
+  },
+  {
+    "file": "19_mobile_menu.png",
+    "title": "Responsive design – sidebar menu on a mobile phone"
+  },
+  {
+    "file": "20_logout.png",
+    "title": "Logout (logout.php) – session destroyed"
+  },
+  {
+    "file": "21_access_denied.png",
+    "title": "Unauthorised access to dashboard.php is redirected to the login page"
+  }
+]
